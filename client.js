@@ -438,8 +438,14 @@ body[data-ds-dark-theme] .mr-box{background:transparent;border-color:var(--dsw-a
         const root = document.querySelector('.mr-root');
         const target = root?.querySelector(`#${id}`);
         if (!root || !target) return;
-        const top = target.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 8;
-        root.scrollTo({ top, behavior: 'smooth' });
+        // 吸顶标题栏会盖住目标卡片，滚动时预留它的高度。
+        const sticky = root.querySelector('.mr-sticky');
+        const stickyBottom = sticky
+          ? sticky.getBoundingClientRect().bottom - root.getBoundingClientRect().top
+          : 0;
+        const offset = stickyBottom + 12;
+        const top = target.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - offset;
+        root.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       };
 
       React.useEffect(() => {
