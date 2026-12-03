@@ -6,7 +6,7 @@ import { createTunnelController } from './lib/tunnel.js';
 import { installRpc, qr, selectLanIp, listLanIps } from './lib/rpc.js';
 import { readSettings, writeSettings, getPin, rotatePin, setCustomPin, isCustomPin, resetAll, homeDir, hasSettings } from './lib/settings.js';
 
-export const name = 'mobile-remote';
+export const name = 'dsh-mobile-remote-control';
 export const inject = ['webServer', 'connection'];
 
 export function apply(ctx, config = {}) {
