@@ -232,7 +232,6 @@ window.__ModuleLoader__.load({
 
     const STYLE = `
 .mr-root{--mr-gap:12px;--mr-lan:var(--dsw-alias-state-success-primary);--mr-pub:var(--dsw-alias-state-warn-primary);--mr-pin:var(--dsw-alias-brand-primary);--mr-port:var(--dsw-alias-label-secondary);min-width:0;width:100%;--mr-line:1px solid var(--dsw-alias-border-l1);--mr-line-strong:1px solid var(--dsw-alias-border-l2);--mr-hover:color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);font-size:13px;line-height:1.5;color:var(--dsw-alias-label-primary);padding:22px 18px 48px;box-sizing:border-box;max-width:840px;margin:0 auto;height:100%;overflow-y:auto}
-body:not([data-ds-dark-theme]) .mr-root{--mr-gap:12px}
 .mr-lan-card{background:linear-gradient(180deg,color-mix(in srgb,var(--mr-lan) 6%,var(--dsw-alias-bg-layer-1)),var(--dsw-alias-bg-layer-1))}
 .mr-pub-card{background:linear-gradient(180deg,color-mix(in srgb,var(--mr-pub) 6%,var(--dsw-alias-bg-layer-1)),var(--dsw-alias-bg-layer-1))}
 .mr-pin-card{background:linear-gradient(180deg,color-mix(in srgb,var(--mr-pin) 5%,var(--dsw-alias-bg-layer-1)),var(--dsw-alias-bg-layer-1))}
@@ -328,7 +327,6 @@ body[data-ds-dark-theme] .mr-box{background:transparent;border-color:var(--dsw-a
 .mr-pinform{margin:4px 0 8px;padding:8px;border:var(--mr-line-strong);border-radius:9px;background:var(--dsw-alias-bg-layer-2)}
 .mr-pinerr{font-size:11.5px;color:var(--dsw-alias-state-error-primary);margin:4px 0 0}
 .mr-note{font-size:11.5px;line-height:1.65;color:var(--dsw-alias-label-secondary);margin:var(--mr-gap) 0 0;padding:2px 2px 0}
-.mr-empty{font-size:12px;color:var(--dsw-alias-label-secondary);padding:6px 0}
 @media (max-width:560px){
 .mr-root{--mr-gap:9px;padding:14px 10px 36px}
 .mr-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -597,7 +595,7 @@ body[data-ds-dark-theme] .mr-box{background:transparent;border-color:var(--dsw-a
       return h('div', { className: 'mr-root' },
         h('style', null, STYLE),
         h('div', { className: 'mr-sticky' },
-        h('div', { className: 'mr-top' },
+          h('div', { className: 'mr-top' },
           h('button', { className: 'mr-iconbtn', type: 'button', title: t('back'), 'aria-label': t('back'), onClick: () => layout?.selectPanel?.(null) }, h(Svg, { paths: ICONS.back })),
           h('div', { style: { flex: 1, minWidth: 0 } },
             h('h1', { className: 'mr-title' }, t('nav')),
