@@ -1,0 +1,78 @@
+{
+  "name": "dsh-mobile-remote-control",
+  "version": "1.0.0",
+  "description": "Control DeepSeek Harness from your phone over LAN or a public tunnel, with a native sidebar panel and custom access PINs.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "mobile",
+    "remote-control",
+    "lan",
+    "tunnel",
+    "cloudflared",
+    "phone"
+  ],
+  "homepage": "https://github.com/zhangjiaxi/dsh-mobile-remote-control#readme",
+  "bugs": {
+    "url": "https://github.com/zhangjiaxi/dsh-mobile-remote-control/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhangjiaxi/dsh-mobile-remote-control.git"
+  },
+  "license": "MIT",
+  "author": "zhangjiaxi",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib/*.js",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "compatibility": {
+    "dshReleases": {
+      "0.2.1-rc.2": "compatible",
+      "0.2.1-rc.3": "compatible",
+      "0.2.1-rc.4": "compatible",
+      "0.2.1-rc.5": "compatible",
+      "0.2.2-rc.1": "compatible",
+      "0.2.2-rc.2": "compatible",
+      "0.2.2-rc.3": "compatible",
+      "0.2.2-rc.4": "compatible",
+      "0.2.2-rc.5": "compatible"
+    }
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

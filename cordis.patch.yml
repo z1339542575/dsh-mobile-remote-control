@@ -1,0 +1,8 @@
+- insert:
+    - id: mobile-remote
+      name: 'dsh-mobile-remote-control'
+      config:
+        proxyPort: 3086
+        lanEnabled: true
+        lanAuthEnabled: true
+        tunnelMode: quick

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Mobile remote control",
+    "description": "Control this computer's DeepSeek Harness from your phone. Open the 移动远控 entry in the left sidebar: the LAN proxy starts automatically, so a phone on the same Wi-Fi can scan the QR code for automatic login (a copied URL requires the LAN PIN) to see the full DSH interface. For public access, choose Quick tunnel, Custom command, or Manual URL in the panel, accept the security disclaimer, then start the tunnel and scan the public QR for automatic login (a copied URL requires the public PIN). Public access effectively grants code execution on this computer — keep the link and PIN private. The first quick tunnel downloads cloudflared; some desktop advanced modes are unsupported. Use the Access PIN card to reveal, copy, rotate a PIN, or set a custom 8–64 character PIN; a custom PIN replaces the random default and invalidates old login cookies.",
+    "detail": "docs/DETAIL.md"
+  }
+}
