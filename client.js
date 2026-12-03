@@ -545,41 +545,6 @@ body[data-ds-dark-theme] .mr-box{background:transparent;border-color:var(--dsw-a
       const lanAuth = status?.lanAuthEnabled !== false;
       const localOnly = status?.proxied === true;
 
-      const pinBlock = (kind) => {
-        if (!status) return null;
-        const isLan = kind === 'lan';
-        const value = isLan ? status.lanPin : status.publicPin;
-        const custom = isLan ? status.lanPinCustom : status.publicPinCustom;
-        if (!value) return null;
-        return h('div', { className: 'mr-pinblock' },
-          h('div', { className: 'mr-row' },
-            h('span', { className: 'mr-label' }, isLan ? t('lanPin') : t('publicPin')),
-            h('span', { className: 'mr-value' }, revealed[kind] ? value : t('masked')),
-            h('span', { className: 'mr-badge' }, custom ? t('pinCustom') : t('auto')),
-            h('button', {
-              className: 'mr-btn', title: revealed[kind] ? t('hidePin') : t('showPin'),
-              'aria-label': revealed[kind] ? t('hidePin') : t('showPin'),
-              onClick: () => setRevealed((r) => ({ ...r, [kind]: !r[kind] })),
-            }, h(Svg, { paths: revealed[kind] ? ICONS.eyeOff : ICONS.eye, size: 14 })),
-            h('button', { className: 'mr-btn', onClick: () => copy(value) }, t('copy')),
-            localOnly ? null : h('button', { className: 'mr-btn', disabled: busy, onClick: () => run('pin.refresh', { which: kind }, 'pinRotated') }, h(Svg, { paths: ICONS.rotate, size: 13 }), t('rotate')),
-            localOnly ? null : h('button', { className: 'mr-btn', disabled: busy, onClick: () => startPinEdit(kind) }, h(Svg, { paths: ICONS.lock, size: 13 }), t('pinEdit'))),
-          pinEditing === kind ? h('div', { className: 'mr-pinform' },
-            h('input', {
-              className: 'mr-input', type: 'text', value: pinDraft, placeholder: t('pinPlaceholder'),
-              autoComplete: 'new-password', spellCheck: false, maxLength: 64,
-              'aria-label': isLan ? t('lanPin') : t('publicPin'), 'aria-invalid': pinError ? 'true' : 'false',
-              onChange: (e) => { setPinDraft(e.target.value); setPinError(''); },
-              onKeyDown: (e) => { if (e.key === 'Enter') void savePin(kind); if (e.key === 'Escape') cancelPinEdit(); },
-            }),
-            h('p', { className: 'mr-hint' }, t('pinPlaceholder')),
-            pinError ? h('div', { className: 'mr-pinerr', role: 'alert' }, pinError) : null,
-            h('div', { className: 'mr-row' },
-              h('button', { className: 'mr-btn primary', disabled: busy || !pinDraft.trim(), onClick: () => savePin(kind) }, t('pinSave')),
-              h('button', { className: 'mr-btn', onClick: cancelPinEdit }, t('pinCancel')),
-              h('button', { className: 'mr-btn danger', disabled: busy, onClick: () => resetPin(kind) }, t('pinClear')))) : null);
-      };
-
       const lanChip = lanOn ? 'on' : '';
       const pubChip = publicRunning ? 'on' : publicFailed ? 'err' : publicStarting ? 'warn' : '';
       const pinMode = (status?.lanPinCustom || status?.publicPinCustom) ? t('pinCustom') : t('auto');
