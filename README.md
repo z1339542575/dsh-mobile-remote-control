@@ -60,6 +60,8 @@ The sidebar entry **Mobile remote control** appears after activation. The first 
 
 Public access effectively exposes code execution on the host with your permissions. Keep the URL and PIN private, disable public access when finished, and prefer a long custom PIN for long-lived tunnels. A remote PIN holder cannot read the LAN PIN, change PINs, change tunnel commands, or alter security switches.
 
+- Cloudflare quick tunnels are rate-limited. If provisioning returns HTTP 429, wait a while and retry, or switch to Custom command / Manual URL.
+
 ## Plugin market
 
 The package declares the metadata a DSH plugin index reads: `dsh.bundle`, `dsh.client`, keywords, `engines.dsh`, and compatibility notes. To make the repository discoverable:
