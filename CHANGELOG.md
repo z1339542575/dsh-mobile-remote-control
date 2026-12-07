@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-12-07
+
+- Added timeout and retries to the tunnel-binary download.
+- Added a GitHub API asset-download fallback when the direct release host is blocked or unreachable.
+
+
 ## 1.0.1 — 2026-12-07
 
 - Fixed quick-tunnel startup on macOS: cloudflared release assets are `.tgz` archives and are now downloaded and extracted correctly.
