@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 — 2026-12-07
+
+- Quick tunnels now fail fast with a clear message when Cloudflare returns HTTP 429, instead of showing “starting” until timeout.
+- Tunnel child processes are killed on every startup failure, preventing leftover cloudflared processes.
+
+
 ## 1.0.2 — 2026-12-07
 
 - Added timeout and retries to the tunnel-binary download.
