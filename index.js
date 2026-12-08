@@ -9,6 +9,16 @@ import { readSettings, writeSettings, getPin, rotatePin, setCustomPin, isCustomP
 export const name = 'dsh-mobile-remote-control';
 export const inject = ['webServer', 'connection'];
 
+function normalizePublicUrl(raw) {
+  let value = String(raw ?? '').trim();
+  if (!value) return '';
+  if (!/^https?:\/\//i.test(value)) value = `https://${value}`;
+  let parsed;
+  try { parsed = new URL(value); } catch { throw new Error('公网地址格式不正确 / invalid public URL'); }
+  if (!/^https?:$/.test(parsed.protocol)) throw new Error('公网地址必须以 http:// 或 https:// 开头');
+  return parsed.toString().replace(/\/$/, '');
+}
+
 export function apply(ctx, config = {}) {
   const log = ctx.logger?.(name) ?? console;
   const sessionKey = randomBytes(16).toString('hex');
@@ -66,6 +76,8 @@ export function apply(ctx, config = {}) {
       mode: settings.tunnelMode ?? 'quick',
       customCommand: settings.customCommand ?? '',
       manualUrl: settings.manualUrl ?? '',
+      cloudflareUrl: settings.cloudflareUrl ?? '',
+      cloudflareTokenSet: Boolean(settings.cloudflareToken),
       publicPin: pins.public,
       publicPinCustom: await isCustomPin('public'),
       dshPort,
@@ -124,7 +136,7 @@ export function apply(ctx, config = {}) {
         return await status();
       },
       'tunnel.setMode': async (p) => {
-        const mode = ['quick', 'custom', 'manual'].includes(p?.mode) ? p.mode : 'quick';
+        const mode = ['quick', 'cloudflare', 'custom', 'manual'].includes(p?.mode) ? p.mode : 'quick';
         tunnel?.stop();
         settings = await writeSettings({ tunnelMode: mode, tunnelEnabled: false, tunnelAuto: false });
         return await status();
@@ -137,6 +149,20 @@ export function apply(ctx, config = {}) {
         const url = String(p?.url ?? '').trim();
         if (url && !/^https?:\/\//i.test(url)) throw new Error('URL 必须以 http:// 或 https:// 开头');
         settings = await writeSettings({ manualUrl: url });
+        return await status();
+      },
+      'tunnel.setCloudflare': async (p) => {
+        if (tunnel?.status?.().running) throw new Error('请先关闭公网再修改固定隧道 / stop public access before editing');
+        const url = normalizePublicUrl(p?.url);
+        if (!url) throw new Error('请填写固定公网地址 / public URL is required');
+        const token = String(p?.token ?? '').trim();
+        const patch = { cloudflareUrl: url };
+        if (p?.clearToken === true) patch.cloudflareToken = '';
+        if (token) {
+          if (token.length < 20 || /\s/.test(token)) throw new Error('Cloudflare Tunnel Token 格式不正确');
+          patch.cloudflareToken = token;
+        }
+        settings = await writeSettings(patch);
         return await status();
       },
       reset: async (p) => {

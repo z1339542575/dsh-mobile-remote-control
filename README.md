@@ -15,7 +15,7 @@ Control the DeepSeek Harness (DSH) running on your computer from a phone. A nati
 ## Features
 
 - **LAN access** — A reverse proxy listens on `0.0.0.0` and rewrites `Host` / `Origin` / `Referer` to the loopback DSH web origin, then passes HTTP, WebSocket and SSE traffic through. A phone on the same Wi‑Fi sees the same DSH interface as the desktop, including sessions, approvals and questions.
-- **Public access** — Three tunnels: a managed quick tunnel with `/ready` health probing and automatic rebuild, a custom tunnel command (`$PORT` is available; the public URL is parsed from stdout), or a manually entered URL. Separate public and LAN PINs, a mandatory disclaimer, and optional restore on startup.
+- **Public access** — Four modes: a managed quick tunnel with `/ready` health probing and automatic rebuild, a **stable Cloudflare named tunnel** using your own domain and a tunnel token, a custom tunnel command (`$PORT` is available; the public URL is parsed from stdout), or a manually entered URL. Separate public and LAN PINs, a mandatory disclaimer, and optional restore on startup.
 - **Custom access PINs** — Each scope gets an independent PIN. The default is a CSPRNG-generated 12-digit number; a custom PIN can be 8–64 letters, digits, `-` or `_`. Reveal, copy, rotate or restore the random PIN from the local DSH page.
 - **Dashboard UI** — Four status tiles, sticky header, clickable tiles that jump to their section, collapsible connection settings, equal-height cards, state chips, and a refresh button with visible feedback. Light/dark themes follow DSH; the layout reflows cleanly at 390 px.
 - **Security** — PIN files are stored with `0700` directory and `0600` file modes. Login cookies are derived from a process session key; failed logins and bad URL tokens are rate-limited; WebSocket upgrades obey the same lockout. Access tiers are derived from transport evidence rather than a client-supplied `Host` header. Remote callers can read status and stop public access, but cannot change PINs, tunnel commands, security switches or settings; status responses redact PINs for remote callers.
@@ -38,8 +38,19 @@ The sidebar entry **Mobile remote control** appears after activation. The first 
 
 1. Open **Mobile remote control** in the left sidebar.
 2. **LAN** — Turn on **Enable LAN access**. The address, QR code and LAN PIN appear. Scanning the QR logs in automatically; opening a copied URL requires the PIN. Turning LAN off asks for confirmation because it also disconnects phones currently connected through it.
-3. **Public** — Expand **Connection**, choose Quick tunnel, Custom command or Manual URL, tick the security disclaimer, then turn on **Enable public access**. Only the quick-tunnel QR logs in automatically; custom/manual QR codes and copied URLs require the public PIN. A phone can turn public access off but cannot start it or change the mode.
+3. **Public** — Expand **Connection**, choose Quick, Named, Custom or Manual, tick the security disclaimer, then turn on **Enable public access**. Only the quick-tunnel QR logs in automatically; custom/manual QR codes and copied URLs require the public PIN. A phone can turn public access off but cannot start it or change the mode.
 4. **Access PIN** — From the local DSH page, reveal, copy, rotate, set a custom PIN, or restore a random one. Changing a PIN invalidates the old login cookie immediately.
+
+## Stable Cloudflare named tunnel
+
+Quick tunnels are free but rate-limited and change their URL on every start. For a stable setup:
+
+1. In Cloudflare Zero Trust, open **Networks → Tunnels**, create a tunnel and copy its token.
+2. Add a **Public Hostname** for that tunnel, pointing its service to `HTTP://127.0.0.1:3086` (or the proxy port shown in the panel).
+3. In this panel choose **Named**, paste the token and the public URL (for example `https://dsh.example.com`), then save.
+4. Tick the disclaimer and enable public access. The URL stays fixed, `/ready` health checks apply, and quick-tunnel rate limits do not.
+
+The token is stored with `0600` file permissions and is never returned by the status API or shown in the panel after saving.
 
 ## Interface notes
 

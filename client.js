@@ -26,8 +26,8 @@ window.__ModuleLoader__.load({
       qrHintPin: 'Scanning opens the login page; enter the PIN to continue.',
       qrHintNoAuth: 'Scanning opens the panel directly; no PIN is set.',
       autoRestored: 'This public tunnel was automatically restored from the previous session.',
-      needConfig: 'Save a command or URL first',
-      localOnly: 'Tunnel command and manual URL can only be set from the DSH page on this computer.',
+      needConfig: 'Save the tunnel token and public URL first',
+      localOnly: 'Tunnel settings can only be changed from the DSH page on this computer.',
       tagline: 'Control this computer’s DSH from your phone',
       placeholderCommand: 'cloudflared tunnel --url http://127.0.0.1:$PORT',
       placeholderUrl: 'https://example.com',
@@ -63,10 +63,19 @@ window.__ModuleLoader__.load({
       publicEnable: 'Enable public access',
       publicEnableDesc: 'Creates an outbound tunnel; no router changes',
       publicOffHint: 'Public access is off. Nothing is exposed to the internet.',
-      modeQuick: 'Quick tunnel',
-      modeCustom: 'Custom command',
-      modeManual: 'Manual URL',
-      quickHint: 'One-click Cloudflare tunnel. The URL changes each time it starts.',
+      modeQuick: 'Quick',
+      modeCloudflare: 'Named',
+      modeCustom: 'Custom',
+      modeManual: 'Manual',
+      quickHint: 'Free Cloudflare quick tunnel. The URL changes each start and may be rate-limited (HTTP 429).',
+      cloudflareHint: 'Stable Cloudflare named tunnel with your own domain. No quick-tunnel rate limit and a fixed URL.',
+      cloudflareSetup: 'Cloudflare Zero Trust → Networks → Tunnels → create a tunnel → copy the token. Add a public hostname pointing to http://127.0.0.1:3086, then paste the token and that public URL here.',
+      cloudflareToken: 'Tunnel token',
+      cloudflarePublicUrl: 'Public URL',
+      cloudflareTokenPlaceholder: 'Paste the Cloudflare Tunnel token',
+      cloudflareTokenSaved: 'Token saved; leave blank to keep it',
+      cloudflareUrlPlaceholder: 'https://dsh.example.com',
+      cloudflareSaved: 'Named tunnel settings saved',
       customHint: 'Use your own frp / ngrok / cpolar / SSH tunnel command. Print the public URL to stdout; $PORT is available.',
       manualHint: 'Paste a public URL you already opened with your own tunnel.',
       customCommand: 'Tunnel command',
@@ -127,8 +136,8 @@ window.__ModuleLoader__.load({
       qrHintPin: '扫码打开登录页，输入密码后进入。',
       qrHintNoAuth: '扫码直接打开；当前未设置密码。',
       autoRestored: '该公网隧道是从上一次会话自动恢复的。',
-      needConfig: '请先保存命令或地址',
-      localOnly: '隧道命令和手动地址只能在电脑本机的 DSH 页面设置。',
+      needConfig: '请先保存 Tunnel Token 和公网地址',
+      localOnly: '隧道设置只能在电脑本机的 DSH 页面修改。',
       tagline: '手机控制电脑上的 DSH',
       placeholderCommand: 'cloudflared tunnel --url http://127.0.0.1:$PORT',
       placeholderUrl: 'https://example.com',
@@ -164,10 +173,19 @@ window.__ModuleLoader__.load({
       publicEnable: '开启公网访问',
       publicEnableDesc: '建立出站隧道，无需改路由器',
       publicOffHint: '公网访问已关闭，互联网上没有任何入口。',
-      modeQuick: '快速隧道',
-      modeCustom: '自定义命令',
-      modeManual: '手动地址',
-      quickHint: '一键 Cloudflare 隧道，每次启动地址会变化。',
+      modeQuick: '快速',
+      modeCloudflare: '固定',
+      modeCustom: '自定义',
+      modeManual: '手动',
+      quickHint: '免费 Cloudflare 快速隧道，每次启动地址会变化，可能被限流（HTTP 429）。',
+      cloudflareHint: '使用你自己的域名建立稳定的 Cloudflare 固定隧道，不限流，地址固定。',
+      cloudflareSetup: '在 Cloudflare Zero Trust → Networks → Tunnels 创建隧道并复制 Token；添加 Public Hostname 指向 http://127.0.0.1:3086，然后把 Token 和该公网地址填到这里。',
+      cloudflareToken: 'Tunnel Token',
+      cloudflarePublicUrl: '公网地址',
+      cloudflareTokenPlaceholder: '粘贴 Cloudflare Tunnel Token',
+      cloudflareTokenSaved: 'Token 已保存，留空表示保持不变',
+      cloudflareUrlPlaceholder: 'https://dsh.example.com',
+      cloudflareSaved: '固定隧道设置已保存',
       customHint: '使用你自己的 frp / ngrok / cpolar / SSH 隧道命令，把公网 URL 打印到标准输出即可，命令中可用 $PORT。',
       manualHint: '填入你已用其它隧道工具开好的公网地址。',
       customCommand: '隧道命令',
@@ -393,6 +411,8 @@ body[data-ds-dark-theme] .mr-box{background:transparent;border-color:var(--dsw-a
       const [disclaimer, setDisclaimer] = React.useState(false);
       const [command, setCommand] = React.useState('');
       const [manualUrl, setManualUrl] = React.useState('');
+      const [cloudflareToken, setCloudflareToken] = React.useState('');
+      const [cloudflareUrl, setCloudflareUrl] = React.useState('');
       const [pinEditing, setPinEditing] = React.useState(null); // 'lan' | 'public' | null
       const [pinDraft, setPinDraft] = React.useState('');
       const [pinError, setPinError] = React.useState('');
@@ -419,6 +439,7 @@ body[data-ds-dark-theme] .mr-box{background:transparent;border-color:var(--dsw-a
           if (initial && !hydrated.current) {
             setCommand(next.customCommand ?? '');
             setManualUrl(next.manualUrl ?? '');
+            setCloudflareUrl(next.cloudflareUrl ?? '');
             hydrated.current = true;
           }
         } catch (err) {
@@ -537,6 +558,7 @@ body[data-ds-dark-theme] .mr-box{background:transparent;border-color:var(--dsw-a
       const publicFailed = phase === 'error';
       const publicStarting = !publicRunning && ['downloading', 'starting', 'registering'].includes(phase);
       const configured = mode === 'quick'
+        || (mode === 'cloudflare' && status?.cloudflareTokenSet === true && !!status?.cloudflareUrl)
         || (mode === 'custom' && !!status?.customCommand)
         || (mode === 'manual' && !!status?.manualUrl);
       const lanOn = status?.lanEnabled !== false;
@@ -585,8 +607,19 @@ body[data-ds-dark-theme] .mr-box{background:transparent;border-color:var(--dsw-a
                 h('button', { className: 'mr-btn danger', type: 'button', disabled: busy, onClick: () => resetPin(kind) }, t('pinClear'))))) : null);
       };
 
+      const saveCloudflare = async () => {
+        setBusy(true);
+        try {
+          setStatus(await call('tunnel.setCloudflare', { token: cloudflareToken, url: cloudflareUrl }));
+          setCloudflareToken('');
+          ok(t('cloudflareSaved'));
+        } catch (err) {
+          bad(err.message);
+        } finally { setBusy(false); }
+      };
+
       const modeButtons = h('div', { className: 'mr-seg' },
-        ['quick', 'custom', 'manual'].map((m) => h('button', {
+        ['quick', 'cloudflare', 'custom', 'manual'].map((m) => h('button', {
           key: m, type: 'button', className: mode === m ? 'on' : '',
           disabled: busy || localOnly || publicRunning || publicStarting || mode === m,
           onClick: () => run('tunnel.setMode', { mode: m }),
@@ -699,7 +732,22 @@ body[data-ds-dark-theme] .mr-box{background:transparent;border-color:var(--dsw-a
                 h('div', { className: 'mr-row', style: { borderTop: 0, minHeight: 0, paddingTop: 4 } },
                   h('span', { className: 'mr-row-label' }, null),
                   h('span', { className: 'mr-row-tail' }, h('button', { className: 'mr-btn', type: 'button', disabled: busy, onClick: () => run('tunnel.setManualUrl', { url: manualUrl }) }, t('save'))))) : null,
-              localOnly && (mode === 'custom' || mode === 'manual') ? h('p', { className: 'mr-hint' }, t('localOnly')) : null,
+              mode === 'cloudflare' && !localOnly ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6, paddingTop: 4 } },
+                h('p', { className: 'mr-hint' }, t('cloudflareSetup')),
+                h('input', {
+                  className: 'mr-input', type: 'password', value: cloudflareToken,
+                  placeholder: status?.cloudflareTokenSet ? t('cloudflareTokenSaved') : t('cloudflareTokenPlaceholder'),
+                  autoComplete: 'new-password', spellCheck: false,
+                  'aria-label': t('cloudflareToken'), onChange: (e) => setCloudflareToken(e.target.value),
+                }),
+                h('input', {
+                  className: 'mr-input', value: cloudflareUrl, placeholder: t('cloudflareUrlPlaceholder'),
+                  'aria-label': t('cloudflarePublicUrl'), onChange: (e) => setCloudflareUrl(e.target.value),
+                }),
+                h('div', { className: 'mr-row', style: { borderTop: 0, minHeight: 0, paddingTop: 2 } },
+                  h('span', { className: 'mr-row-label' }, null),
+                  h('span', { className: 'mr-row-tail' }, h('button', { className: 'mr-btn', type: 'button', disabled: busy || !cloudflareUrl.trim(), onClick: () => void saveCloudflare() }, t('save'))))) : null,
+              localOnly && (mode === 'custom' || mode === 'manual' || mode === 'cloudflare') ? h('p', { className: 'mr-hint' }, t('localOnly')) : null,
             ) : null,
             !configured ? h('p', { className: 'mr-hint' }, t('needConfig')) : null,
             publicRunning || publicStarting ? null : h('label', { className: 'mr-row', style: { cursor: 'pointer' } },

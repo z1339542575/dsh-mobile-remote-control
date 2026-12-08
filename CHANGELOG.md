@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-08
+
+- Added a fourth public-access mode: **Cloudflare Named Tunnel** with a Tunnel Token and your own public hostname, for a fixed, stable URL without quick-tunnel rate limits.
+- The token is stored with `0600` permissions, passed to cloudflared via `TUNNEL_TOKEN`, and never returned by the status API or shown in the panel.
+- Added setup guidance in both READMEs.
+
+
 ## 1.0.3 — 2026-12-07
 
 - Quick tunnels now fail fast with a clear message when Cloudflare returns HTTP 429, instead of showing “starting” until timeout.
