@@ -160,6 +160,6 @@ Keywords: dsh, dsh-plugin, deepseek-harness, mobile, remote, lan, tunnel, cloudf
 1. Push the repository to GitHub.
 2. Add the GitHub topics listed above.
 3. Publish to npm with `npm publish` (needed for indexes 1 and 2).
-4. Create a GitHub release/tag `v1.1.0`; fill `publishTimestamp` and `commit` above.
+4. GitHub release/tag `v1.1.0` is live: https://github.com/z1339542575/dsh-mobile-remote-control/releases/tag/v1.1.0
 5. Open PRs/issues in indexes 1 and 4 using the template.
 6. Wait for indexes 2 and 3 to rebuild; they are automatic and may take days.
