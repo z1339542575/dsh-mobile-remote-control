@@ -102,11 +102,11 @@ This index supports `source.type: "git"` and has a dedicated `remote` category, 
   "versions": [
     {
       "version": "1.1.0",
-      "publishTimestamp": 0,
+      "publishTimestamp": 1796832000,
       "source": {
         "type": "git",
         "url": "https://github.com/z1339542575/dsh-mobile-remote-control",
-        "commit": "REPLACE_WITH_RELEASE_COMMIT"
+        "commit": "544688917c7a473824b16d79f8054f9df797d277"
       }
     }
   ]
