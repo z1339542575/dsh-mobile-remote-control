@@ -26,7 +26,7 @@
 克隆仓库，然后在 DSH 中打开 **插件 → 添加插件**，选择仓库目录。
 
 ```bash
-git clone https://github.com/zhangjiaxi/dsh-mobile-remote-control.git
+git clone https://github.com/z1339542575/dsh-mobile-remote-control.git
 cd dsh-mobile-remote-control
 ```
 

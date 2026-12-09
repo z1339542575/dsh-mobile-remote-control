@@ -26,7 +26,7 @@ Control the DeepSeek Harness (DSH) running on your computer from a phone. A nati
 Clone the repository, then in DSH open **Plugins → Add plugin** and select the repository directory.
 
 ```bash
-git clone https://github.com/zhangjiaxi/dsh-mobile-remote-control.git
+git clone https://github.com/z1339542575/dsh-mobile-remote-control.git
 cd dsh-mobile-remote-control
 ```
 

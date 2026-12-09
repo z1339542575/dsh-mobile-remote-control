@@ -13,13 +13,13 @@
     "cloudflared",
     "phone"
   ],
-  "homepage": "https://github.com/zhangjiaxi/dsh-mobile-remote-control#readme",
+  "homepage": "https://github.com/z1339542575/dsh-mobile-remote-control#readme",
   "bugs": {
-    "url": "https://github.com/zhangjiaxi/dsh-mobile-remote-control/issues"
+    "url": "https://github.com/z1339542575/dsh-mobile-remote-control/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhangjiaxi/dsh-mobile-remote-control.git"
+    "url": "git+https://github.com/z1339542575/dsh-mobile-remote-control.git"
   },
   "license": "MIT",
   "author": "zhangjiaxi",
