@@ -128,7 +128,7 @@ This index supports `source.type: "git"` and has a dedicated `remote` category, 
 - Display: DSH Mobile Remote Control / 移动远控
 - Repository: https://github.com/z1339542575/dsh-mobile-remote-control
 - Homepage: https://github.com/z1339542575/dsh-mobile-remote-control#readme
-- Version: 1.1.0
+- Version: 1.2.0
 - License: MIT
 - DSH: >=0.2.1-rc.2 <0.4.0-0
 
@@ -160,6 +160,6 @@ Keywords: dsh, dsh-plugin, deepseek-harness, mobile, remote, lan, tunnel, cloudf
 1. Push the repository to GitHub.
 2. Add the GitHub topics listed above.
 3. Publish to npm with `npm publish` (needed for indexes 1 and 2).
-4. GitHub release/tag `v1.1.0` is live: https://github.com/z1339542575/dsh-mobile-remote-control/releases/tag/v1.2.0
+4. GitHub release/tag `v1.2.0` is live: https://github.com/z1339542575/dsh-mobile-remote-control/releases/tag/v1.2.0
 5. Open PRs/issues in indexes 1 and 4 using the template.
 6. Wait for indexes 2 and 3 to rebuild; they are automatic and may take days.
