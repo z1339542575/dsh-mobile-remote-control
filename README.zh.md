@@ -83,7 +83,7 @@ Token 以 `0600` 权限保存，状态接口不返回，保存后面板也不再
 
 ## 环境要求
 
-- DeepSeek Harness 0.2.x
+- DeepSeek Harness 0.2.1-rc.2 至 0.3.x（`>=0.2.1-rc.2 <0.4.0-0`；已在 0.3.0-rc.1 验证）
 - Node.js 22 或更新版本
 - `qrcode`（作为依赖自动安装）
 - 快速隧道模式需要 tunnel 程序

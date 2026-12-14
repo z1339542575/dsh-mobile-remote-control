@@ -83,7 +83,7 @@ The package declares the metadata a DSH plugin index reads: `dsh.bundle`, `dsh.c
 
 ## Requirements
 
-- DeepSeek Harness 0.2.x
+- DeepSeek Harness 0.2.1-rc.2 through 0.3.x (`>=0.2.1-rc.2 <0.4.0-0`; tested on 0.3.0-rc.1)
 - Node.js 22 or newer
 - `qrcode` (installed as a dependency)
 - A tunnel binary for quick-tunnel mode

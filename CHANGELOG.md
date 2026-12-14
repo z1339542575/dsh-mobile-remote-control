@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-14
+
+- Compatible with DSH 0.3.0-rc.1: widened `engines.dsh` to `>=0.2.1-rc.2 <0.4.0-0`.
+- Migrated token minting from removed `connection.authenticatedUrl` to the `webserver/entry-url` event.
+- Declared the private RPC route `auth: 'anonymous'` and removed the removed `connection.requestRejection` call, per the DSH 0.2.2-rc.2 WebServer/Connection migration.
+- Updated README compatibility notes.
+
+
 ## 1.1.0 — 2026-12-08
 
 - Added a fourth public-access mode: **Cloudflare Named Tunnel** with a Tunnel Token and your own public hostname, for a fixed, stable URL without quick-tunnel rate limits.

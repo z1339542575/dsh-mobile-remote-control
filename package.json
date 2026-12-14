@@ -1,6 +1,6 @@
 {
   "name": "dsh-mobile-remote-control",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Control DeepSeek Harness from your phone over LAN or a public tunnel, with a native sidebar panel and custom access PINs.",
   "keywords": [
     "dsh",
@@ -48,7 +48,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
   },
   "compatibility": {
     "dshReleases": {
@@ -60,7 +60,8 @@
       "0.2.2-rc.2": "compatible",
       "0.2.2-rc.3": "compatible",
       "0.2.2-rc.4": "compatible",
-      "0.2.2-rc.5": "compatible"
+      "0.2.2-rc.5": "compatible",
+      "0.3.0-rc.1": "compatible"
     }
   },
   "dsh": {

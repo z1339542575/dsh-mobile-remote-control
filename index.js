@@ -34,13 +34,18 @@ export function apply(ctx, config = {}) {
   let dshPort = config.dshPort ?? ctx.webServer?.port ?? (originPort || 3080);
   if (!dshPort || !Number.isFinite(dshPort)) dshPort = 3080;
 
+  // DSH 0.2.2-rc.2+ 移除了 connection.authenticatedUrl；改为收集 webserver/entry-url。
   const launchToken = () => {
     try {
-      const fn = ctx.connection?.authenticatedUrl;
-      if (typeof fn !== 'function') return '';
-      const u = new URL(fn.call(ctx.connection, `http://127.0.0.1:${dshPort}`));
-      return u.searchParams.get('token') ?? '';
-    } catch { return ''; }
+      const entries = [];
+      ctx.emit?.('webserver/entry-url', `http://127.0.0.1:${dshPort}`, entries);
+      for (const entry of entries) {
+        const url = new URL(entry?.url ?? '');
+        const token = url.searchParams.get('token');
+        if (token) return token;
+      }
+    } catch { /* 没有 Token Provider 时退回仅用 PIN cookie */ }
+    return '';
   };
 
   async function status() {

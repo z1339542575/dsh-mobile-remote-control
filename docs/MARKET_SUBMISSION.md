@@ -9,14 +9,14 @@ This file contains everything needed to submit **DSH Mobile Remote Control** to 
 | npm name | `dsh-mobile-remote-control` |
 | Display name (EN) | DSH Mobile Remote Control |
 | Display name (ZH) | 移动远控 |
-| Version | `1.1.0` |
+| Version | `1.2.0` |
 | Author | `z1339542575` |
 | Repository | `https://github.com/z1339542575/dsh-mobile-remote-control` |
 | Homepage | `https://github.com/z1339542575/dsh-mobile-remote-control#readme` |
 | License | MIT |
 | Category (best fit) | `remote` / `integration` / `tools` |
 | Install source | npm: `dsh-mobile-remote-control`; Git: repository URL above |
-| DSH compatibility | `>=0.2.1-rc.2 <0.3.0-0` |
+| DSH compatibility | `>=0.2.1-rc.2 <0.4.0-0` |
 
 ### Keywords / GitHub topics
 
@@ -58,7 +58,7 @@ Suggested entry (adjust `publishTimestamp` after publishing):
     "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "mobile", "remote", "lan", "tunnel", "cloudflared"]
   },
   "versions": [
-    { "version": "1.1.0", "publishTimestamp": 0, "source": { "type": "npm", "registry": "https://registry.npmjs.org/" }, "engines": { "dsh": ">=0.2.1-rc.2 <0.3.0-0" } }
+    { "version": "1.1.0", "publishTimestamp": 0, "source": { "type": "npm", "registry": "https://registry.npmjs.org/" }, "engines": { "dsh": ">=0.2.1-rc.2 <0.4.0-0" } }
   ]
 }
 ```
@@ -97,7 +97,7 @@ This index supports `source.type: "git"` and has a dedicated `remote` category, 
     "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "mobile", "remote-control", "lan", "tunnel", "cloudflare", "qrcode", "pin"],
     "labels": ["network", "host-runtime"],
     "sortKeys": { "stars": 0, "added": 0 },
-    "engines": { "dsh": ">=0.2.1-rc.2 <0.3.0-0" }
+    "engines": { "dsh": ">=0.2.1-rc.2 <0.4.0-0" }
   },
   "versions": [
     {
@@ -130,7 +130,7 @@ This index supports `source.type: "git"` and has a dedicated `remote` category, 
 - Homepage: https://github.com/z1339542575/dsh-mobile-remote-control#readme
 - Version: 1.1.0
 - License: MIT
-- DSH: >=0.2.1-rc.2 <0.3.0-0
+- DSH: >=0.2.1-rc.2 <0.4.0-0
 
 ## What it does
 
